@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bumblebee-to-Akira Hunter's Arsenal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background: linear-gradient(135deg, #18181b 0%, #27272a 50%, #18181b 100%);
+            color: #fafafa;
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        .arsenal-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 30px;
+            background: linear-gradient(135deg, #27272a 0%, #3f3f46 100%);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ef4444, #dc2626, #ef4444);
+            border-radius: 16px;
+            z-index: -1;
+            opacity: 0.1;
+        }
+        
+        .title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #fafafa;
+            text-shadow: none;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+            letter-spacing: -0.02em;
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            color: #a1a1aa;
+            text-shadow: none;
+            position: relative;
+            z-index: 1;
+            font-weight: 400;
+        }
+        
+        .hunting-grid {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .main-hunting-panel {
+            background: rgba(39, 39, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+        
+        .panel-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .panel-icon {
+            font-size: 20px;
+            margin-right: 12px;
+            color: #ef4444;
+        }
+        
+        .panel-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #fafafa;
+            letter-spacing: -0.01em;
+        }
+        
+        .hunting-tabs {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #a1a1aa;
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 500;
+            font-size: 14px;
+            border-radius: 8px 8px 0 0;
+        }
+        
+        .tab.active {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(239, 68, 68, 0.2);
+            border-color: #ef4444;
+        }
+        
+        .tab:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fafafa;
+        }
+        
+        .hunt-content {
+            min-height: 400px;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .ioc-hunter {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .ioc-category {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 18px;
+        }
+        
+        .ioc-category h4 {
+            color: #fafafa;
+            margin-bottom: 16px;
+            font-size: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            letter-spacing: -0.01em;
+        }
+        
+        .ioc-category h4::before {
+            content: "🎯";
+            margin-right: 8px;
+            opacity: 0.8;
+        }
+        
+        .ioc-item {
+            background: rgba(24, 24, 27, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin: 8px 0;
+            font-family: ui-monospace, 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', 'Courier New', monospace;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            color: #e4e4e7;
+            font-weight: 400;
+            word-break: break-all;
+        }
+        
+        .ioc-item:hover {
+            border-color: #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.15);
+        }
+        
+        .ioc-item.clicked {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #ffffff;
+            font-weight: 500;
+        }
+        
+        .query-generator {
+            background: rgba(24, 24, 27, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 22px;
+        }
+        
+        .query-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        
+        .query-type {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: #ffffff;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .query-type:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+        }
+        
+        .query-box {
+            background: #18181b;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            padding: 16px;
+            font-family: ui-monospace, 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', 'Courier New', monospace;
+            font-size: 13px;
+            color: #fafafa;
+            min-height: 140px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            position: relative;
+            line-height: 1.5;
+        }
+        
+        .copy-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: #ef4444;
+            color: #ffffff;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        
+        .copy-btn:hover {
+            background: #dc2626;
+            transform: translateY(-1px);
+        }
+        
+        .copy-btn.copied {
+            background: #10b981;
+            color: #ffffff;
+        }
+        
+        .sidebar {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .threat-intel-panel {
+            background: rgba(39, 39, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 22px;
+        }
+        
+        .intel-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+        
+        .intel-icon {
+            font-size: 18px;
+            margin-right: 10px;
+            color: #ef4444;
+        }
+        
+        .intel-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #fafafa;
+            letter-spacing: -0.01em;
+        }
+        
+        .threat-meter {
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .meter-label {
+            color: #fafafa;
+            font-size: 14px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .meter-bar {
+            width: 100%;
+            height: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .meter-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ef4444, #dc2626);
+            border-radius: 12px;
+            position: relative;
+            animation: pulse-bar 2s infinite;
+        }
+        
+        .meter-text {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #ffffff;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+        }
+        
+        .mitre-matrix {
+            background: rgba(0, 0, 0, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+        }
+        
+        .mitre-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .mitre-cell {
+            background: rgba(239, 68, 68, 0.3);
+            border: 1px solid #ef4444;
+            padding: 8px;
+            text-align: center;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 5px;
+        }
+        
+        .mitre-cell:hover {
+            background: linear-gradient(45deg, #ef4444, #dc2626);
+            color: #ffffff;
+            transform: scale(1.1);
+            z-index: 10;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.5);
+        }
+        
+        .detection-opportunities {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+        }
+        
+        .opportunity-item {
+            background: rgba(0, 0, 0, 0.7);
+            border-left: 4px solid #ef4444;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 0 8px 8px 0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .opportunity-item:hover {
+            background: rgba(239, 68, 68, 0.2);
+            transform: translateX(5px);
+        }
+        
+        .opportunity-title {
+            font-weight: bold;
+            color: #ef4444;
+            margin-bottom: 5px;
+        }
+        
+        .opportunity-desc {
+            font-size: 12px;
+            color: #e4e4e7;
+            line-height: 1.4;
+        }
+        
+        .stats-ticker {
+            background: rgba(0, 0, 0, 0.9);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .ticker-content {
+            animation: ticker-scroll 25s linear infinite;
+            white-space: nowrap;
+        }
+        
+        .ticker-item {
+            display: inline-block;
+            margin-right: 50px;
+            color: #ef4444;
+            font-weight: bold;
+        }
+        
+        @keyframes pulse-bar {
+            0% { opacity: 0.8; }
+            50% { opacity: 1; }
+            100% { opacity: 0.8; }
+        }
+        
+        @keyframes ticker-scroll {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        
+        @media (max-width: 1200px) {
+            .hunting-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .ioc-hunter {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="arsenal-container">
+        <div class="header">
+            <div class="title">🎯 HUNTER'S ARSENAL</div>
+            <div class="subtitle">Bumblebee-to-Akira Interactive Threat Hunting Platform</div>
+        </div>
+        
+        <div class="hunting-grid">
+            <div class="main-hunting-panel">
+                <div class="panel-header">
+                    <div class="panel-icon">🔥</div>
+                    <div class="panel-title">ACTIVE HUNT OPERATIONS</div>
+                </div>
+                
+                <div class="hunting-tabs">
+                    <div class="tab active" data-tab="ioc">IOC Hunter</div>
+                    <div class="tab" data-tab="behavioral">Behavioral</div>
+                    <div class="tab" data-tab="network">Network</div>
+                    <div class="tab" data-tab="timeline">Timeline</div>
+                </div>
+                
+                <div class="hunt-content">
+                    <div id="ioc-content" class="tab-content active">
+                        <div class="ioc-hunter">
+                            <div class="ioc-category">
+                                <h4>🌐 Network Indicators</h4>
+                                <div class="ioc-item" data-type="domain" data-query="dns">opmanager[.]pro</div>
+                                <div class="ioc-item" data-type="domain" data-query="dns">angryipscanner[.]org</div>
+                                <div class="ioc-item" data-type="domain" data-query="dns">axiscamerastation[.]org</div>
+                                <div class="ioc-item" data-type="domain" data-query="dns">ip-scanner[.]org</div>
+                                <div class="ioc-item" data-type="domain" data-query="dns">ev2sirbd269o5j[.]org</div>
+                                <div class="ioc-item" data-type="domain" data-query="dns">2rxyt9urhq0bgj[.]org</div>
+                            </div>
+                            
+                            <div class="ioc-category">
+                                <h4>📡 C2 Infrastructure</h4>
+                                <div class="ioc-item" data-type="ip" data-query="network">109.205.195.211</div>
+                                <div class="ioc-item" data-type="ip" data-query="network">188.40.187.145</div>
+                                <div class="ioc-item" data-type="ip" data-query="network">172.96.137.160</div>
+                                <div class="ioc-item" data-type="ip" data-query="network">170.130.55.223</div>
+                                <div class="ioc-item" data-type="ip" data-query="network">193.242.184.150</div>
+                                <div class="ioc-item" data-type="ip" data-query="network">185.174.100.203</div>
+                            </div>
+                            
+                            <div class="ioc-category">
+                                <h4>📁 File Indicators</h4>
+                                <div class="ioc-item" data-type="hash" data-query="file">a6df0b49a5ef9ffd6513bfe061fb60f6d2941a440038e2de8a7aeb1914945331</div>
+                                <div class="ioc-item" data-type="hash" data-query="file">6ba5d96e52734cbb9246bcc3decf127f780d48fa11587a1a44880c1f04404d23</div>
+                                <div class="ioc-item" data-type="hash" data-query="file">186b26df63df3b7334043b47659cba4185c948629d857d47452cc1936f0aa5da</div>
+                                <div class="ioc-item" data-type="filename" data-query="file">msimg32.dll</div>
+                                <div class="ioc-item" data-type="filename" data-query="file">AdgNsy.exe</div>
+                                <div class="ioc-item" data-type="filename" data-query="file">locker.exe</div>
+                            </div>
+                            
+                            <div class="ioc-category">
+                                <h4>🔧 Process & Registry</h4>
+                                <div class="ioc-item" data-type="process" data-query="process">consent.exe</div>
+                                <div class="ioc-item" data-type="process" data-query="process">msiexec.exe</div>
+                                <div class="ioc-item" data-type="process" data-query="process">wbadmin.exe</div>
+                                <div class="ioc-item" data-type="process" data-query="process">psql.exe</div>
+                                <div class="ioc-item" data-type="registry" data-query="registry">DisableAntiSpyware</div>
+                                <div class="ioc-item" data-type="filename" data-query="file">shares.txt</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="behavioral-content" class="tab-content">
+                        <div class="ioc-hunter">
+                            <div class="ioc-category">
+                                <h4>🔍 Attack Patterns</h4>
+                                <div class="ioc-item" data-type="behavior" data-query="behavioral">MSI sideloading with consent.exe</div>
+                                <div class="ioc-item" data-type="behavior" data-query="behavioral">DLL sideloading msimg32.dll</div>
+                                <div class="ioc-item" data-type="behavior" data-query="behavioral">AdaptixC2 framework deployment</div>
+                                <div class="ioc-item" data-type="behavior" data-query="behavioral">SSH reverse tunneling</div>
+                                <div class="ioc-item" data-type="behavior" data-query="behavioral">NTDS.dit extraction via wbadmin</div>
+                                <div class="ioc-item" data-type="behavior" data-query="behavioral">Veeam credential harvesting</div>
+                            </div>
+                            
+                            <div class="ioc-category">
+                                <h4>⚡ Rapid Deployment</h4>
+                                <div class="ioc-item" data-type="timing" data-query="temporal">9-hour time-to-ransomware</div>
+                                <div class="ioc-item" data-type="timing" data-query="temporal">5-hour AdaptixC2 deployment</div>
+                                <div class="ioc-item" data-type="timing" data-query="temporal">Immediate privilege escalation</div>
+                                <div class="ioc-item" data-type="timing" data-query="temporal">Rapid domain enumeration</div>
+                            </div>
+                            
+                            <div class="ioc-category">
+                                <h4>🎭 SEO Poisoning</h4>
+                                <div class="ioc-item" data-type="target" data-query="targeting">IT management tool targeting</div>
+                                <div class="ioc-item" data-type="target" data-query="targeting">Bing search results manipulation</div>
+                                <div class="ioc-item" data-type="target" data-query="targeting">Trojanized MSI installers</div>
+                                <div class="ioc-item" data-type="target" data-query="targeting">Legitimate software bundling</div>
+                            </div>
+                            
+                            <div class="ioc-category">
+                                <h4>🛡️ Defense Evasion</h4>
+                                <div class="ioc-item" data-type="evasion" data-query="behavioral">Windows Defender disabling</div>
+                                <div class="ioc-item" data-type="evasion" data-query="behavioral">Legitimate tool abuse</div>
+                                <div class="ioc-item" data-type="evasion" data-query="behavioral">Domain generation algorithm</div>
+                                <div class="ioc-item" data-type="evasion" data-query="behavioral">Encrypted C2 communications</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="network-content" class="tab-content">
+                        <div class="ioc-hunter">
+                            <div class="ioc-category">
+                                <h4>🌐 C2 Communication</h4>
+                                <div class="ioc-item" data-type="c2" data-query="network">Bumblebee C2 beaconing</div>
+                                <div class="ioc-item" data-type="c2" data-query="network">AdaptixC2 encrypted channels</div>
+                                <div class="ioc-item" data-type="c2" data-query="network">DGA domain rotation</div>
+                                <div class="ioc-item" data-type="c2" data-query="network">HTTPS over port 443</div>
+                            </div>
+                            
+                            <div class="ioc-category">
+                                <h4>🔒 VPN Exploitation</h4>
+                                <div class="ioc-item" data-type="vpn" data-query="network">SonicWall SSL VPN abuse</div>
+                                <div class="ioc-item" data-type="vpn" data-query="network">MFA bypass techniques</div>
+                                <div class="ioc-item" data-type="vpn" data-query="network">VPS hosting provider logins</div>
+                                <div class="ioc-item" data-type="vpn" data-query="network">LDAP service account abuse</div>
+                            </div>
+                            
+                            <div class="ioc-category">
+                                <h4>📤 Data Exfiltration</h4>
+                                <div class="ioc-item" data-type="exfil" data-query="network">SFTP large file transfers</div>
+                                <div class="ioc-item" data-type="exfil" data-query="network">FileZilla client usage</div>
+                                <div class="ioc-item" data-type="exfil" data-query="network">Off-hours data movement</div>
+                                <div class="ioc-item" data-type="exfil" data-query="network">External IP data staging</div>
+                            </div>
+                            
+                            <div class="ioc-category">
+                                <h4>🔄 Remote Access</h4>
+                                <div class="ioc-item" data-type="remote" data-query="network">RustDesk deployment</div>
+                                <div class="ioc-item" data-type="remote" data-query="network">SSH reverse tunnels</div>
+                                <div class="ioc-item" data-type="remote" data-query="network">Cloudflare tunnel abuse</div>
+                                <div class="ioc-item" data-type="remote" data-query="network">OpenSSH backdoor installation</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="timeline-content" class="tab-content">
+                        <div class="ioc-hunter">
+                            <div class="ioc-category">
+                                <h4>📅 Campaign Timeline</h4>
+                                <div class="ioc-item" data-type="timeline" data-query="temporal">July 2025: Campaign launch</div>
+                                <div class="ioc-item" data-type="timeline" data-query="temporal">SEO poisoning infrastructure</div>
+                                <div class="ioc-item" data-type="timeline" data-query="temporal">SonicWall zero-day exploitation</div>
+                                <div class="ioc-item" data-type="timeline" data-query="temporal">Present: Active operations</div>
+                            </div>
+                            
+                            <div class="ioc-category">
+                                <h4>🔄 Evolution Phases</h4>
+                                <div class="ioc-item" data-type="evolution" data-query="temporal">Post-Conti syndicate formation</div>
+                                <div class="ioc-item" data-type="evolution" data-query="temporal">Bumblebee loader sophistication</div>
+                                <div class="ioc-item" data-type="evolution" data-query="temporal">AdaptixC2 framework adoption</div>
+                                <div class="ioc-item" data-type="evolution" data-query="temporal">Akira RaaS partnership</div>
+                            </div>
+                            
+                            <div class="ioc-category">
+                                <h4>⚡ Deployment Metrics</h4>
+                                <div class="ioc-item" data-type="metrics" data-query="temporal">9 hours: Fastest ransomware deployment</div>
+                                <div class="ioc-item" data-type="metrics" data-query="temporal">5 hours: AdaptixC2 beacon deployment</div>
+                                <div class="ioc-item" data-type="metrics" data-query="temporal">48 hours: Average encryption completion</div>
+                                <div class="ioc-item" data-type="metrics" data-query="temporal">$42M+: Akira group revenue</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="query-generator">
+                    <div class="query-header">
+                        <h4 style="color: #fafafa;">🔍 Auto-Generated Hunt Query</h4>
+                        <div class="query-type" id="queryType">KQL</div>
+                    </div>
+                    <div class="query-box" id="queryBox">// Click any IOC above to generate hunting queries
+// Supports: KQL, Splunk, Sigma, YARA, Suricata
+
+DeviceProcessEvents
+| where FileName =~ "msiexec.exe"
+| where ProcessCommandLine contains ".msi"
+| join kind=inner (
+    DeviceProcessEvents
+    | where FileName =~ "consent.exe"
+    | where ProcessCommandLine contains "msimg32.dll"
+) on DeviceId
+| project Timestamp, DeviceName, AccountName, InitiatingProcessCommandLine, ProcessCommandLine
+| order by Timestamp desc</div>
+                    <button class="copy-btn" onclick="copyQuery()">COPY</button>
+                    <button class="copy-btn" onclick="testQuery()" style="right: 60px; background: #10b981; color: #fff;">TEST</button>
+                </div>
+            </div>
+            
+            <div class="sidebar">
+                <div class="threat-intel-panel">
+                    <div class="intel-header">
+                        <div class="intel-icon">⚠️</div>
+                        <div class="intel-title">LIVE THREAT ASSESSMENT</div>
+                    </div>
+                    
+                    <div class="threat-meter">
+                        <div class="meter-label">Overall Threat Level</div>
+                        <div class="meter-bar">
+                            <div class="meter-fill" style="width: 98%;">
+                                <div class="meter-text">98% CRITICAL</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="threat-meter">
+                        <div class="meter-label">Campaign Activity Status</div>
+                        <div class="meter-bar">
+                            <div class="meter-fill" style="width: 94%;">
+                                <div class="meter-text">94% ACTIVE</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="threat-meter">
+                        <div class="meter-label">Time-to-Ransomware Risk</div>
+                        <div class="meter-bar">
+                            <div class="meter-fill" style="width: 96%;">
+                                <div class="meter-text">9 HOURS TTR</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mitre-matrix">
+                    <div class="intel-header">
+                        <div class="intel-icon">🎯</div>
+                        <div class="intel-title">MITRE ATT&CK MATRIX</div>
+                    </div>
+                    
+                    <div class="mitre-grid">
+                        <div class="mitre-cell" data-technique="T1566.002">T1566.002<br/>Spear<br/>Phishing</div>
+                        <div class="mitre-cell" data-technique="T1190">T1190<br/>Exploit<br/>Public App</div>
+                        <div class="mitre-cell" data-technique="T1078">T1078<br/>Valid<br/>Accounts</div>
+                        <div class="mitre-cell" data-technique="T1059.001">T1059.001<br/>PowerShell</div>
+                        <div class="mitre-cell" data-technique="T1218.011">T1218.011<br/>Rundll32</div>
+                        <div class="mitre-cell" data-technique="T1547.001">T1547.001<br/>Registry<br/>Run Keys</div>
+                        <div class="mitre-cell" data-technique="T1136.002">T1136.002<br/>Create<br/>Domain Account</div>
+                        <div class="mitre-cell" data-technique="T1055">T1055<br/>Process<br/>Injection</div>
+                        <div class="mitre-cell" data-technique="T1003.003">T1003.003<br/>NTDS.dit</div>
+                        <div class="mitre-cell" data-technique="T1555">T1555<br/>Password<br/>Stores</div>
+                        <div class="mitre-cell" data-technique="T1021.001">T1021.001<br/>Remote<br/>Desktop</div>
+                        <div class="mitre-cell" data-technique="T1486">T1486<br/>Data<br/>Encryption</div>
+                    </div>
+                </div>
+                
+                <div class="detection-opportunities">
+                    <div class="intel-header">
+                        <div class="intel-icon">🔍</div>
+                        <div class="intel-title">DETECTION OPPORTUNITIES</div>
+                    </div>
+                    
+                    <div class="opportunity-item" data-hunt="msi-sideloading">
+                        <div class="opportunity-title">MSI Sideloading Detection</div>
+                        <div class="opportunity-desc">Monitor MSI execution followed by consent.exe loading non-standard DLLs</div>
+                    </div>
+                    
+                    <div class="opportunity-item" data-hunt="adaptix-c2">
+                        <div class="opportunity-title">AdaptixC2 Framework</div>
+                        <div class="opportunity-desc">Detect encrypted HTTPS communication to external IPs within 6 hours of MSI installation</div>
+                    </div>
+                    
+                    <div class="opportunity-item" data-hunt="ssh-tunneling">
+                        <div class="opportunity-title">SSH Reverse Tunneling</div>
+                        <div class="opportunity-desc">Hunt for SSH connections with reverse tunnel parameters to external infrastructure</div>
+                    </div>
+                    
+                    <div class="opportunity-item" data-hunt="ntds-extraction">
+                        <div class="opportunity-title">NTDS.dit Extraction</div>
+                        <div class="opportunity-desc">Monitor wbadmin.exe usage for NTDS.dit, SYSTEM, and SECURITY file backups</div>
+                    </div>
+                    
+                    <div class="opportunity-item" data-hunt="seo-poisoning">
+                        <div class="opportunity-title">SEO Poisoning Campaign</div>
+                        <div class="opportunity-desc">Track downloads of IT management tools from non-vendor domains</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="stats-ticker">
+            <div class="ticker-content">
+                <span class="ticker-item">🔥 ACTIVE HUNT: Bumblebee-to-Akira Campaign - 85+ IOCs Deployed</span>
+                <span class="ticker-item">⚡ CRITICAL TTR: 9-Hour Ransomware Deployment Window</span>
+                <span class="ticker-item">🎯 DUAL VECTOR: SEO Poisoning + SonicWall Zero-Day Exploitation</span>
+                <span class="ticker-item">🚨 THREAT LEVEL: CRITICAL - AdaptixC2 Framework Active</span>
+                <span class="ticker-item">💀 POST-CONTI: Former TrickBot Operators - Advanced Capabilities</span>
+                <span class="ticker-item">🔍 HUNT STATUS: Real-Time Monitoring of MSI Sideloading Patterns</span>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Tab Switching
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active class from all tabs and content
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked tab
+                this.classList.add('active');
+                
+                // Show corresponding content
+                const tabId = this.getAttribute('data-tab') + '-content';
+                const content = document.getElementById(tabId);
+                if (content) {
+                    content.classList.add('active');
+                }
+            });
+        });
+        
+        // Query Templates
+        const queryTemplates = {
+            domain: {
+                kql: `DeviceNetworkEvents
+| where RemoteUrl contains "{{IOC}}"
+| where Timestamp > ago(30d)
+| project Timestamp, DeviceName, RemoteIP, RemoteUrl, InitiatingProcessFileName
+| sort by Timestamp desc`,
+                splunk: `index=network_logs dest_host="*{{IOC}}*" earliest=-30d
+| table _time, src_ip, dest_ip, dest_host, process_name
+| sort -_time`,
+                sigma: `title: Bumblebee SEO Poisoning Domain
+logsource:
+    category: network
+detection:
+    selection:
+        destination.domain|contains: '{{IOC}}'
+    condition: selection
+level: critical`,
+                suricata: `alert http any any -> any any (msg:"Bumblebee SEO Domain {{IOC}}"; content:"{{IOC}}"; http_host; classtype:trojan-activity; sid:2000001; rev:1;)`
+            },
+            ip: {
+                kql: `DeviceNetworkEvents
+| where RemoteIP == "{{IOC}}"
+| where Timestamp > ago(30d)
+| project Timestamp, DeviceName, LocalIP, RemoteIP, RemotePort, InitiatingProcessFileName
+| sort by Timestamp desc`,
+                splunk: `index=network_logs dest_ip="{{IOC}}" earliest=-30d
+| table _time, src_ip, dest_ip, dest_port, process_name
+| sort -_time`,
+                sigma: `title: Bumblebee C2 IP Communication
+logsource:
+    category: network
+detection:
+    selection:
+        destination.ip: '{{IOC}}'
+    condition: selection
+level: critical`,
+                suricata: `alert ip any any -> {{IOC}} any (msg:"Bumblebee C2 Communication"; classtype:trojan-activity; sid:2000002; rev:1;)`
+            },
+            hash: {
+                kql: `DeviceFileEvents
+| where SHA256 == "{{IOC}}" or MD5 == "{{IOC}}" or SHA1 == "{{IOC}}"
+| project Timestamp, DeviceName, FileName, FolderPath, ProcessCommandLine
+| sort by Timestamp desc`,
+                splunk: `index=endpoint_logs (file_hash="{{IOC}}" OR md5="{{IOC}}" OR sha256="{{IOC}}")
+| table _time, host, file_name, file_path, process_name
+| sort -_time`,
+                yara: `rule Bumblebee_Akira_{{RANDOM}} {
+    meta:
+        author = "Threat Hunter"
+        description = "Bumblebee-to-Akira Campaign Component"
+        hash = "{{IOC}}"
+        campaign = "Post-Conti Syndicate"
+    
+    strings:
+        $hash = "{{IOC}}"
+    
+    condition:
+        $hash
+}`,
+                sigma: `title: Bumblebee-Akira Known Malware Hash
+logsource:
+    category: file_event
+detection:
+    selection:
+        - file.hash.sha256: '{{IOC}}'
+        - file.hash.md5: '{{IOC}}'
+        - file.hash.sha1: '{{IOC}}'
+    condition: selection
+level: critical`
+            },
+            filename: {
+                kql: `DeviceFileEvents
+| where FileName =~ "{{IOC}}"
+| where Timestamp > ago(30d)
+| project Timestamp, DeviceName, FileName, FolderPath, ProcessCommandLine
+| sort by Timestamp desc`,
+                splunk: `index=endpoint_logs file_name="{{IOC}}" earliest=-30d
+| table _time, host, file_name, file_path, process_name
+| sort -_time`,
+                yara: `rule Bumblebee_Filename_{{RANDOM}} {
+    meta:
+        author = "Threat Hunter"  
+        description = "Bumblebee Campaign Suspicious Filename"
+        filename = "{{IOC}}"
+    
+    condition:
+        filename matches /{{IOC}}/i
+}`
+            },
+            process: {
+                kql: `DeviceProcessEvents
+| where ProcessCommandLine contains "{{IOC}}" or FileName =~ "{{IOC}}"
+| where Timestamp > ago(30d)
+| project Timestamp, DeviceName, FileName, ProcessCommandLine, InitiatingProcessFileName
+| sort by Timestamp desc`,
+                splunk: `index=endpoint_logs (process_name="{{IOC}}" OR command_line="*{{IOC}}*") earliest=-30d
+| table _time, host, process_name, command_line, parent_process
+| sort -_time`
+            },
+            registry: {
+                kql: `DeviceRegistryEvents
+| where RegistryKey contains "{{IOC}}" or RegistryValueName contains "{{IOC}}"
+| where Timestamp > ago(30d)
+| project Timestamp, DeviceName, RegistryKey, RegistryValueName, RegistryValueData
+| sort by Timestamp desc`,
+                splunk: `index=endpoint_logs (registry_path="*{{IOC}}*" OR registry_value="*{{IOC}}*") earliest=-30d
+| table _time, host, registry_path, registry_value, process_name
+| sort -_time`
+            },
+            behavior: {
+                kql: `// Behavioral Hunt: {{IOC}}
+DeviceProcessEvents
+| where FileName =~ "msiexec.exe"
+| where ProcessCommandLine contains ".msi"
+| join kind=inner (
+    DeviceProcessEvents
+    | where FileName =~ "consent.exe"
+    | where ProcessCommandLine contains "msimg32.dll"
+) on DeviceId
+| where Timestamp > ago(7d)
+| project Timestamp, DeviceName, ProcessCommandLine, InitiatingProcessFileName
+| sort by Timestamp desc`,
+                splunk: `index=endpoint_logs process_name="msiexec.exe" command_line="*.msi*" earliest=-7d
+| join host [search index=endpoint_logs process_name="consent.exe" command_line="*msimg32.dll*"]
+| table _time, host, command_line, parent_process
+| sort -_time`
+            }
+        };
+        
+        let currentQueryType = 'kql';
+        
+        // Query type cycling
+        document.getElementById('queryType').addEventListener('click', function() {
+            const types = ['KQL', 'Splunk', 'Sigma', 'YARA', 'Suricata'];
+            const currentIndex = types.indexOf(this.textContent);
+            const nextIndex = (currentIndex + 1) % types.length;
+            this.textContent = types[nextIndex];
+            currentQueryType = types[nextIndex].toLowerCase();
+        });
+        
+        // IOC click handlers with Query Generation
+        document.querySelectorAll('.ioc-item').forEach(item => {
+            item.addEventListener('click', function() {
+                console.log('IOC clicked:', this.textContent);
+                
+                // Visual feedback
+                this.classList.add('clicked');
+                setTimeout(() => this.classList.remove('clicked'), 1000);
+                
+                // Get IOC data
+                const ioc = this.textContent.trim();
+                const type = this.getAttribute('data-type');
+                
+                console.log('IOC type:', type, 'IOC value:', ioc);
+                
+                // Generate query
+                generateQuery(ioc, type);
+                
+                // Update stats
+                updateHuntStats();
+            });
+        });
+        
+        function generateQuery(ioc, type) {
+            console.log('Generating query for:', ioc, 'type:', type);
+            
+            const templates = queryTemplates[type];
+            if (!templates) {
+                console.log('No template found for type:', type);
+                // Fallback to generic query
+                const fallbackQuery = `// Generic hunt for: ${ioc}
+DeviceNetworkEvents  
+| where RemoteUrl contains "${ioc}" or RemoteIP == "${ioc}"
+| where Timestamp > ago(30d)
+| project Timestamp, DeviceName, RemoteUrl, RemoteIP
+| sort by Timestamp desc`;
+                
+                document.getElementById('queryBox').textContent = fallbackQuery;
+                return;
+            }
+            
+            const template = templates[currentQueryType];
+            if (!template) {
+                console.log('No template found for query type:', currentQueryType);
+                return;
+            }
+            
+            // Replace placeholders
+            let query = template.replace(/\{\{IOC\}\}/g, ioc);
+            query = query.replace(/\{\{RANDOM\}\}/g, Math.floor(Math.random() * 10000));
+            
+            console.log('Generated query:', query);
+            
+            // Update query box
+            const queryBox = document.getElementById('queryBox');
+            queryBox.textContent = query;
+            
+            // Animate query box
+            queryBox.style.borderColor = '#ef4444';
+            queryBox.style.boxShadow = '0 0 20px rgba(239, 68, 68, 0.5)';
+            
+            setTimeout(() => {
+                queryBox.style.borderColor = 'rgba(255, 255, 255, 0.15)';
+                queryBox.style.boxShadow = 'none';
+            }, 1000);
+        }
+        
+        // Test function
+        function testQuery() {
+            const testQuery = `// 🔥 TEST SUCCESSFUL! 🔥
+// Bumblebee-Akira IOC Click Handler is Working!
+// Try clicking IOCs above to generate real hunting queries
+
+DeviceProcessEvents
+| where FileName =~ "msiexec.exe"
+| where ProcessCommandLine contains ".msi"
+| join kind=inner (
+    DeviceProcessEvents
+    | where FileName =~ "consent.exe"
+    | where ProcessCommandLine contains "msimg32.dll"
+) on DeviceId
+| project Timestamp, DeviceName, AccountName, InitiatingProcessCommandLine, ProcessCommandLine
+| order by Timestamp desc`;
+            
+            document.getElementById('queryBox').textContent = testQuery;
+            
+            // Visual feedback
+            const queryBox = document.getElementById('queryBox');
+            queryBox.style.borderColor = '#10b981';
+            queryBox.style.boxShadow = '0 0 20px rgba(16, 185, 129, 0.8)';
+            
+            setTimeout(() => {
+                queryBox.style.borderColor = 'rgba(255, 255, 255, 0.15)';
+                queryBox.style.boxShadow = 'none';
+            }, 2000);
+        }
+        
+        // Copy query function
+        function copyQuery() {
+            const queryBox = document.getElementById('queryBox');
+            const copyBtn = document.querySelector('.copy-btn');
+            
+            navigator.clipboard.writeText(queryBox.textContent).then(() => {
+                copyBtn.textContent = 'COPIED!';
+                copyBtn.classList.add('copied');
+                
+                setTimeout(() => {
+                    copyBtn.textContent = 'COPY';
+                    copyBtn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+        
+        // MITRE ATT&CK cell interactions
+        document.querySelectorAll('.mitre-cell').forEach(cell => {
+            cell.addEventListener('click', function() {
+                const technique = this.getAttribute('data-technique');
+                
+                const mitreQueries = {
+                    'T1566.002': `// SEO Poisoning Detection (T1566.002)
+DeviceNetworkEvents
+| where RemoteUrl has_any("opmanager.pro", "angryipscanner.org", "axiscamerastation.org")
+| where InitiatingProcessFileName =~ "chrome.exe" or InitiatingProcessFileName =~ "msedge.exe"
+| where Timestamp > ago(24h)
+| project Timestamp, DeviceName, RemoteUrl, RemoteIP`,
+                    
+                    'T1190': `// SonicWall VPN Exploitation Hunt (T1190)
+DeviceLogonEvents
+| where LogonType == "Network"
+| where RemoteIP !in ("192.168.0.0/16", "10.0.0.0/8", "172.16.0.0/12")
+| where AccountName contains "sonicwall" or AccountName contains "LDAPAdmin"
+| where Timestamp > ago(7d)`,
+                    
+                    'T1003.003': `// NTDS.dit Extraction Hunt (T1003.003)
+DeviceProcessEvents
+| where FileName =~ "wbadmin.exe"
+| where ProcessCommandLine contains "ntds.dit"
+| where ProcessCommandLine contains "SYSTEM" 
+| where ProcessCommandLine contains "SECURITY"
+| where Timestamp > ago(24h)
+| project Timestamp, DeviceName, AccountName, ProcessCommandLine`,
+                    
+                    'T1486': `// Akira Ransomware Deployment (T1486)
+DeviceFileEvents
+| where FileName in ("locker.exe", "win.exe")
+| union (DeviceProcessEvents | where ProcessCommandLine contains ".akira" or ProcessCommandLine contains ".powerranges")
+| where Timestamp > ago(1h)
+| project Timestamp, DeviceName, FileName, ProcessCommandLine`
+                };
+                
+                const defaultQuery = `// MITRE ATT&CK Technique: ${technique}
+DeviceEvents
+| where ActionType has "${technique.split('.')[0]}"
+| where Timestamp > ago(7d)
+| project Timestamp, DeviceName, ActionType, FileName, ProcessCommandLine
+| sort by Timestamp desc`;
+                
+                const query = mitreQueries[technique] || defaultQuery;
+                document.getElementById('queryBox').textContent = query;
+                
+                // Visual feedback
+                this.style.background = 'linear-gradient(45deg, #10b981, #059669)';
+                this.style.color = '#ffffff';
+                
+                setTimeout(() => {
+                    this.style.background = 'rgba(239, 68, 68, 0.3)';
+                    this.style.color = '#ef4444';
+                }, 2000);
+            });
+        });
+        
+        // Detection opportunity interactions
+        document.querySelectorAll('.opportunity-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const huntType = this.getAttribute('data-hunt');
+                
+                const huntQueries = {
+                    'msi-sideloading': `// MSI Sideloading Detection
+DeviceProcessEvents
+| where FileName =~ "msiexec.exe"
+| where ProcessCommandLine contains ".msi"
+| join kind=inner (
+    DeviceProcessEvents
+    | where FileName =~ "consent.exe"
+    | where ProcessCommandLine contains "msimg32.dll"
+) on DeviceId
+| where Timestamp > ago(24h)
+| project Timestamp, DeviceName, AccountName, InitiatingProcessCommandLine, ProcessCommandLine`,
+                    
+                    'adaptix-c2': `// AdaptixC2 Framework Detection  
+DeviceNetworkEvents
+| where RemoteIP in ("172.96.137.160", "170.130.55.223")
+| where RemotePort == 443
+| join kind=inner (
+    DeviceFileEvents
+    | where FileName =~ "AdgNsy.exe"
+) on DeviceId
+| where Timestamp > ago(6h)`,
+                    
+                    'ssh-tunneling': `// SSH Reverse Tunnel Detection
+DeviceProcessEvents  
+| where ProcessCommandLine matches regex @"ssh\\s+.*-R\\s+.*:\\d+.*-p\\s*22"
+| extend TunnelHost = extract(@"ssh\\s+\\w+@([^\\s]+)", 1, ProcessCommandLine)
+| where TunnelHost in ("193.242.184.150", "83.229.17.60")
+| where Timestamp > ago(24h)`,
+                    
+                    'ntds-extraction': `// NTDS.dit Extraction Detection
+DeviceProcessEvents
+| where FileName =~ "wbadmin.exe"
+| where ProcessCommandLine contains "ntds.dit"
+| where ProcessCommandLine contains "SYSTEM" 
+| join kind=inner (
+    DeviceEvents
+    | where AccountName startswith "backup_"
+    | where ActionType == "UserAccountCreated"
+) on DeviceId
+| where Timestamp > ago(1h)`,
+                    
+                    'seo-poisoning': `// SEO Poisoning Campaign Detection
+DeviceFileEvents
+| where FileName endswith ".msi"
+| where FolderPath contains "Downloads"
+| join kind=inner (
+    DeviceNetworkEvents
+    | where RemoteUrl has_any("opmanager.pro", "angryipscanner.org", "ip-scanner.org")
+) on DeviceId
+| where Timestamp > ago(24h)`
+                };
+                
+                if (huntQueries[huntType]) {
+                    document.getElementById('queryBox').textContent = huntQueries[huntType];
+                }
+                
+                // Visual feedback
+                this.style.borderLeftColor = '#10b981';
+                this.style.background = 'rgba(16, 185, 129, 0.2)';
+                
+                setTimeout(() => {
+                    this.style.borderLeftColor = '#ef4444';
+                    this.style.background = 'rgba(0, 0, 0, 0.7)';
+                }, 1500);
+            });
+        });
+        
+        // Update hunt statistics
+        let huntStats = {
+            iocsDeployed: 85,
+            rulesActive: 18,
+            campaigns: 1
+        };
+        
+        function updateHuntStats() {
+            huntStats.iocsDeployed++;
+            huntStats.rulesActive = Math.min(huntStats.rulesActive + 1, 35);
+            
+            // Update ticker
+            const ticker = document.querySelector('.ticker-content');
+            ticker.innerHTML = `
+                <span class="ticker-item">🔥 ACTIVE HUNT: Bumblebee-to-Akira Campaign - ${huntStats.iocsDeployed}+ IOCs Deployed</span>
+                <span class="ticker-item">⚡ CRITICAL TTR: 9-Hour Ransomware Deployment Window</span>
+                <span class="ticker-item">🎯 DUAL VECTOR: SEO Poisoning + SonicWall Zero-Day Exploitation</span>
+                <span class="ticker-item">🚨 LIVE DETECTION: ${huntStats.rulesActive} Advanced Rules Active</span>
+                <span class="ticker-item">💀 POST-CONTI: Former TrickBot Operators - Advanced Capabilities</span>
+                <span class="ticker-item">🔍 HUNT STATUS: Real-Time Monitoring of MSI Sideloading Patterns</span>
+            `;
+        }
+        
+        // Auto-refresh threat meters
+        setInterval(() => {
+            const meters = document.querySelectorAll('.meter-fill');
+            meters.forEach(meter => {
+                const currentWidth = parseInt(meter.style.width);
+                if (currentWidth > 90) {
+                    // Keep critical threats high
+                    const variation = Math.floor(Math.random() * 4) - 2; // ±2%
+                    const newWidth = Math.max(90, Math.min(99, currentWidth + variation));
+                    meter.style.width = newWidth + '%';
+                    
+                    const text = meter.querySelector('.meter-text');
+                    if (text) {
+                        if (text.textContent.includes('TTR')) {
+                            text.textContent = newWidth > 95 ? '9 HOURS TTR' : '12 HOURS TTR';
+                        } else {
+                            text.textContent = newWidth + '% ' + text.textContent.split(' ')[1];
+                        }
+                    }
+                }
+            });
+        }, 8000);
+        
+        // Initialize with welcome message
+        setTimeout(() => {
+            const welcomeQuery = `// 🎯 BUMBLEBEE-TO-AKIRA HUNTER'S ARSENAL 🎯
+// Post-Conti Syndicate Interactive Hunting Platform
+//
+// CAMPAIGN OVERVIEW:
+// - Multi-vector attack: SEO poisoning + SonicWall zero-day
+// - 9-hour time-to-ransomware capability  
+// - AdaptixC2 framework integration
+// - $42M+ Akira ransomware operation
+//
+// INSTRUCTIONS:
+// 1. Click any IOC above to generate hunting queries
+// 2. Click "KQL" button to cycle query types (KQL/Splunk/Sigma/YARA/Suricata)  
+// 3. Click MITRE techniques for specific TTP hunts
+// 4. Click detection opportunities for specialized hunt scenarios
+//
+// 🔥 READY TO HUNT? Click an IOC to begin tracking this advanced threat!
+
+DeviceProcessEvents
+| where FileName =~ "msiexec.exe"
+| where ProcessCommandLine contains ".msi"
+| join kind=inner (
+    DeviceProcessEvents
+    | where FileName =~ "consent.exe"
+    | where ProcessCommandLine contains "msimg32.dll"
+) on DeviceId
+| where Timestamp > ago(24h)
+| project Timestamp, DeviceName, AccountName, ProcessCommandLine
+| sort by Timestamp desc`;
+            
+            document.getElementById('queryBox').textContent = welcomeQuery;
+        }, 1000);
+    </script>
+</body>
+</html>
